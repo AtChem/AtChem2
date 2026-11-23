@@ -1,6 +1,6 @@
 # -----------------------------------------------------------------------------
 #
-# Copyright (c) 2017-2027 Sam Cox, Roberto Sommariva, James Allsopp
+# Copyright (c) 2017-2026 Sam Cox, Roberto Sommariva, James Allsopp
 #
 # This file is part of the AtChem2 software package.
 #
@@ -198,7 +198,7 @@ jobs:
 
   # =============================================================== #
   upload_gcov:
-    # JOB 2 runs on ubuntu, after Job 1 has successfully completed
+    # JOB 2 runs only after JOB 1 has successfully completed
     needs: ci_testing
     runs-on: ubuntu-slim
     permissions:

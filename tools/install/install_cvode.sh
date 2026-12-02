@@ -91,7 +91,7 @@ if ! cmake -DCMAKE_INSTALL_PREFIX="$DEP_DIR/cvode" \
            -DCMAKE_C_COMPILER:FILEPATH=gcc \
            -DCMAKE_C_FLAGS="-ffp-contract=off" \
            -DCMAKE_Fortran_COMPILER="$FORT_COMP" \
-#           -DUSE_GENERIC_MATH:BOOL=OFF \
+           -DUSE_GENERIC_MATH:BOOL=OFF \
            -DCMAKE_SHARED_LINKER_FLAGS="-L$OPENLIBM_DIR -lopenlibm" \
            -DBUILD_ARKODE:BOOL=OFF \
            -DBUILD_CVODE:BOOL=ON \

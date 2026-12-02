@@ -15,7 +15,7 @@
 # Directory, specified by input argument `$1`.
 #
 # Website: https://openlibm.org/
-# Requirements: wget, gcc, make
+# Requirements: wget, make, C compiler (gcc, clang)
 #
 # Usage:
 #   ./install_openlibm.sh ~/path/to/dependencies/directory
@@ -53,7 +53,7 @@ rm -f "$OPENLIBM_ARCHIVE"
 
 # compile and install
 mv "${OPENLIBM_RELEASE}" openlibm && cd openlibm || exit 1
-if ! make -j4 ; then
+if ! make -j4 CC="cc -ffp-contract=off" ; then
     printf "\n[openlibm] make --> FAIL\n"
     exit 1
 fi

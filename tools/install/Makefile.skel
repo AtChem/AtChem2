@@ -18,13 +18,13 @@
 # ==================== Makefile for AtChem2 ==================== #
 
 # Choose fortran compiler:
-# 1. gnu, for gfortran (DEFAULT)
-# 2. intel, for ifx or ifort
+# 1. 'gnu', for gfortran (DEFAULT)
+# 2. 'intel', for ifx or ifort
 FORTC = gnu
 
 # Choose intel compiler, if not using GNU:
-# 1. ifort (DEPRECATED)
-# 2. ifx
+# 1. 'ifort' (DEPRECATED)
+# 2. 'ifx'
 INTELC = ifx
 
 # Set the dependencies paths. Use full paths, not relative paths.
@@ -82,8 +82,8 @@ ifeq ($(FORTC),gnu)
   FF_SOURCE   = -ffree-form -fimplicit-none
   FF_WARN     = -Wall -Wpedantic
   FF_CHECK    = -fcheck=all
-  FF_PIC      = -fPIC -ffp-contract=off
-  FF_OPT      = -O2
+  FF_PIC      = -fPIC
+  FF_OPT      = -O2 -ffp-contract=off
   FF_SHARED   = -shared -ffree-line-length-none -Wno-unused-dummy-argument
   FF_COV      = -fprofile-arcs -ftest-coverage
 endif
@@ -91,8 +91,8 @@ ifeq ($(FORTC),intel)
   FF_SOURCE   = -free -implicitnone
   FF_WARN     = -warn all -stand
   FF_CHECK    = -check all
-  FF_PIC      = -fpic -ffp-contract=off
-  FF_OPT      = -O2
+  FF_PIC      = -fpic
+  FF_OPT      = -O2 -ffp-contract=off
   FF_SHARED   = -shared
   FF_COV      =
 endif

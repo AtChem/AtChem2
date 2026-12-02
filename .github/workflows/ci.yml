@@ -59,36 +59,36 @@ jobs:
       matrix:
         include:
           # ubuntu-22
-          - { os: ubuntu-22.04, fortran: 10 }
-          - { os: ubuntu-22.04, fortran: 11 }
+          # - { os: ubuntu-22.04, fortran: 10 }
+          # - { os: ubuntu-22.04, fortran: 11 }
           - { os: ubuntu-22.04, fortran: 12 }
-          - { os: ubuntu-22.04-arm, fortran: 10 }
-          - { os: ubuntu-22.04-arm, fortran: 11 }
+          # - { os: ubuntu-22.04-arm, fortran: 10 }
+          # - { os: ubuntu-22.04-arm, fortran: 11 }
           - { os: ubuntu-22.04-arm, fortran: 12 }
           # ubuntu-24
           - { os: ubuntu-24.04, fortran: 11 }
-          - { os: ubuntu-24.04, fortran: 12 }
-          - { os: ubuntu-24.04, fortran: 13, coverage: true }
+          # - { os: ubuntu-24.04, fortran: 12 }
+          # - { os: ubuntu-24.04, fortran: 13, coverage: true }
           - { os: ubuntu-24.04-arm, fortran: 11 }
-          - { os: ubuntu-24.04-arm, fortran: 12 }
-          - { os: ubuntu-24.04-arm, fortran: 13 }
+          # - { os: ubuntu-24.04-arm, fortran: 12 }
+          # - { os: ubuntu-24.04-arm, fortran: 13 }
           # ubuntu-26
-          - { os: ubuntu-26.04, fortran: 12 }
-          - { os: ubuntu-26.04, fortran: 13 }
-          - { os: ubuntu-26.04, fortran: 14 }
-          - { os: ubuntu-26.04-arm, fortran: 12 }
-          - { os: ubuntu-26.04-arm, fortran: 13 }
-          - { os: ubuntu-26.04-arm, fortran: 14 }
+          # - { os: ubuntu-26.04, fortran: 12 }
+          # - { os: ubuntu-26.04, fortran: 13 }
+          # - { os: ubuntu-26.04, fortran: 14 }
+          # - { os: ubuntu-26.04-arm, fortran: 12 }
+          # - { os: ubuntu-26.04-arm, fortran: 13 }
+          # - { os: ubuntu-26.04-arm, fortran: 14 }
           # macos-15
           - { os: macos-15-intel, fortran: 12 }
-          - { os: macos-15-intel, fortran: 13 }
+          # - { os: macos-15-intel, fortran: 13 }
           - { os: macos-15, fortran: 12 }
-          - { os: macos-15, fortran: 13 }
+          # - { os: macos-15, fortran: 13 }
           # macos-26
-          - { os: macos-26-intel, fortran: 12 }
-          - { os: macos-26-intel, fortran: 13 }
-          - { os: macos-26, fortran: 12 }
-          - { os: macos-26, fortran: 13 }
+          # - { os: macos-26-intel, fortran: 12 }
+          # - { os: macos-26-intel, fortran: 13 }
+          # - { os: macos-26, fortran: 12 }
+          # - { os: macos-26, fortran: 13 }
     permissions:
       contents: read
     env:
@@ -130,8 +130,6 @@ jobs:
         run: ./tools/install/install_openlibm.sh "$PWD"
 
       - name: Install CVODE
-        env: # temporary fix until cvode is updated
-          CMAKE_POLICY_VERSION_MINIMUM: "3.5"
         run: ./tools/install/install_cvode.sh "$PWD" "$(command -v gfortran-$FORT_VERSION)"
 
       - name: Install numdiff

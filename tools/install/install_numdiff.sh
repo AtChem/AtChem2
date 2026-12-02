@@ -14,12 +14,12 @@
 # This script downloads and installs numdiff into the Dependencies
 # Directory, specified by input argument `$1`.
 #
-# Website: https://www.nongnu.org/numdiff/
-# Requirements: wget, gcc, make
-#
 # AFTER running the script, ensure that the numdiff binary path is set by adding
 # the following line to `~/.bash_profile` (or `~/.profile`):
 #   export PATH=$PATH:$HOME/path/to/dependencies/directory/numdiff/bin
+#
+# Website: https://www.nongnu.org/numdiff/
+# Requirements: wget, make, C compiler (gcc, clang)
 #
 # Usage:
 #   ./install_numdiff.sh ~/path/to/dependencies/directory
@@ -57,12 +57,13 @@ rm -f "$NUMDIFF_ARCHIVE"
 
 # compile and install
 cd "${NUMDIFF_RELEASE}" || exit 1
-if ! ./configure --prefix="$DEP_DIR/numdiff" --disable-nls ; then
+C_STD="-g -O2 -std=gnu11" # C11 standard, for newer compilers
+if ! ./configure --prefix="$DEP_DIR/numdiff" CFLAGS="$C_STD" --disable-nls ; then
     printf "\n[numdiff] configure --> FAIL\n"
     exit 1
 fi
 
-if ! make -j4 CFLAGS="-g -O2 -std=gnu11" ; then # force newer compilers to use C11 standard 
+if ! make -j4 ; then
     printf "\n[numdiff] make --> FAIL\n"
     exit 1
 fi

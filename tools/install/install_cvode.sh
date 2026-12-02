@@ -20,7 +20,9 @@
 # can be specified by optional input argument `$2`.
 #
 # Website: https://computing.llnl.gov/projects/sundials/
-# Requirements: wget, gcc, fortran, openlibm, cmake, make
+
+# Requirements: wget, make, cmake, C compiler (gcc, clang), Fortran compiler
+#               openlibm must be installed in the Dependencies Directory (`install_openlibm.sh`)
 #
 # Usage:
 #   ./install_cvode.sh ~/path/to/dependencies/directory
@@ -45,14 +47,14 @@ fi
 
 # set fortran compiler (default: /usr/bin/gfortran)
 if [ -z "$2" ] ; then
-    if [ ! -f /usr/bin/gfortran ] ; then
-        printf "\n[fortran] default compiler (/usr/bin/gfortran) does not exist\n"
+    FORT_COMP=$(command -v gfortran)
+    if [ -z "$FORT_COMP" ] ; then
+        printf "\n[fortran] default compiler (gfortran) not found\n"
         exit 1
     fi
-    FORT_COMP=/usr/bin/gfortran
 else
     FORT_COMP=$2
-    if [ ! -f "$2" ] ; then
+    if [ ! -f "$FORT_COMP" ] ; then
         printf "\n[fortran] selected compiler (%s) does not exist\n" "$2"
         exit 1
     fi
@@ -87,8 +89,9 @@ mkdir build/ && cd build/ || exit 1
 export CMAKE_POLICY_VERSION_MINIMUM=3.5 # needed with CMake 4.x (SUNDIALS v2.7.0 only)
 if ! cmake -DCMAKE_INSTALL_PREFIX="$DEP_DIR/cvode" \
            -DCMAKE_C_COMPILER:FILEPATH=gcc \
+           -DCMAKE_C_FLAGS="-ffp-contract=off" \
            -DCMAKE_Fortran_COMPILER="$FORT_COMP" \
-           -DUSE_GENERIC_MATH:BOOL=OFF \
+#           -DUSE_GENERIC_MATH:BOOL=OFF \
            -DCMAKE_SHARED_LINKER_FLAGS="-L$OPENLIBM_DIR -lopenlibm" \
            -DBUILD_ARKODE:BOOL=OFF \
            -DBUILD_CVODE:BOOL=ON \

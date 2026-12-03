@@ -69,21 +69,22 @@ endif
 
 # set the compilation flags for each compiler:
 #
-# - FF_SOURCE: free-form source, no implicit typing
-# - FF_WARN: compiler warnings, including a check for non-standard fortran
-# - FF_CHECK: run-time checks
-# - FF_PIC: position-independent code (executable and shared library)
-# - FF_OPT: optimization (executable and shared library)
-# - FF_SHARED: build a shared library with additional flags (no limit to the length
-#              of the source line; suppress warning for unused dummy arguments)
-# - FF_COV: code coverage testing (gnu only)
+# - FF_SOURCE : free-form source code, no implicit typing
+# - FF_WARN   : compiler warnings, check for non-standard fortran
+# - FF_CHECK  : run-time checks
+# - FF_AUX    : position-independent code, disable floating-point contraction
+#               (executable and shared library)
+# - FF_OPT    : optimization flags (executable and shared library)
+# - FF_SHARED : additional flags for shared library (no limit to the length of
+#               the source line; suppress warning for unused dummy arguments)
+# - FF_COV    : flags for code coverage testing (GNU only)
 CCOV = false
 ifeq ($(FORTC),gnu)
   FF_SOURCE   = -ffree-form -fimplicit-none
   FF_WARN     = -Wall -Wpedantic
   FF_CHECK    = -fcheck=all
-  FF_PIC      = -fPIC
-  FF_OPT      = -O2 -ffp-contract=off
+  FF_AUX      = -fPIC -ffp-contract=off
+  FF_OPT      = -O2
   FF_SHARED   = -shared -ffree-line-length-none -Wno-unused-dummy-argument
   FF_COV      = -fprofile-arcs -ftest-coverage
 endif
@@ -91,15 +92,15 @@ ifeq ($(FORTC),intel)
   FF_SOURCE   = -free -implicitnone
   FF_WARN     = -warn all -stand
   FF_CHECK    = -check all
-  FF_PIC      = -fpic
-  FF_OPT      = -O2 -ffp-contract=off
+  FF_AUX      = -fpic -ffp-contract=off
+  FF_OPT      = -O2
   FF_SHARED   = -shared
   FF_COV      =
 endif
 
 # flags for the executable: add `gcov` flags for code coverage testing, otherwise
 # include the optimization and run-time check flags for normal usage
-FFLAGS = $(FF_SOURCE) $(FF_WARN) $(FF_PIC)
+FFLAGS = $(FF_SOURCE) $(FF_WARN) $(FF_AUX)
 ifeq ($(CCOV),true)
   ifeq ($(FORTC),gnu)
     FFLAGS += $(FF_COV)
@@ -112,11 +113,11 @@ else
 endif
 
 # flags for the chemical mechanism shared library
-FSHAREDFLAGS = $(FF_SOURCE) $(FF_WARN) $(FF_CHECK) $(FF_PIC) $(FF_OPT) $(FF_SHARED)
+FSHAREDFLAGS = $(FF_SOURCE) $(FF_WARN) $(FF_AUX) $(FF_OPT) $(FF_CHECK) $(FF_SHARED)
 
 # set the rpath flag
 ifeq ($(OS),Linux)
-  RPATHFLAGS = -Wl,-R,/usr/lib/:$(CVODELIBDIR):$(OPENLIBMDIR)
+  RPATHFLAGS = -Wl,-rpath, $(abspath $(CVODELIBDIR)):$(abspath $(OPENLIBMDIR))
 else
   RPATHFLAGS = -Wl,-rpath,$(abspath $(CVODELIBDIR)) -Wl,-rpath,$(abspath $(OPENLIBMDIR))
 endif
@@ -156,7 +157,7 @@ $(AOUT): $(SRCS)
 	$(FORT_COMP) -o $(AOUT) -J$(OBJ) -I$(OBJ) $(SRCS) $(FFLAGS) $(LDFLAGS)
 
 # secondary makefile for the Testsuite
--include tests/Makefile
+include tests/Makefile
 
 # ----------------------------------------------------
 # MECHANISM SHARED LIBRARY setup
@@ -171,7 +172,7 @@ MECHFILE = model/mechanism.fac
 CONFIGDIR = model/configuration
 SHAREDLIBDIR = model/sharedlib
 SHAREDLIB = $(SHAREDLIBDIR)/mechanism.so
-MCM_VERS = v3.3.1
+MCM_VERSION = v3.3.1
 
 # mechanism conversion script
 MECH_CONVERTER = build/mech_converter.py
@@ -184,7 +185,7 @@ PYTHON_BIN = python3
 # modified. The conversion script generates the fortran files `mechanism.*` in
 # $SHAREDLIBDIR, which are then compiled into the mechanism shared library `mechanism.so`
 $(SHAREDLIB): $(MECHFILE) $(CONFIGDIR)/customRateFuncs.f90 $(SRC)/dataStructures.f90
-	$(PYTHON_BIN) $(MECH_CONVERTER) $(MECHFILE) $(CONFIGDIR) $(SHAREDLIBDIR) $(MCM_VERS)
+	$(PYTHON_BIN) $(MECH_CONVERTER) $(MECHFILE) $(CONFIGDIR) $(SHAREDLIBDIR) $(MCM_VERSION)
 	$(FORT_COMP) -c $(SRC)/dataStructures.f90 $(FSHAREDFLAGS) -o $(SHAREDLIBDIR)/dataStructures.o -J$(SHAREDLIBDIR) -I$(SHAREDLIBDIR)
 	$(FORT_COMP) -c $(CONFIGDIR)/customRateFuncs.f90 $(FSHAREDFLAGS) -o $(SHAREDLIBDIR)/customRateFuncs.o -J$(SHAREDLIBDIR) -I$(SHAREDLIBDIR)
 	$(FORT_COMP) -c $(SHAREDLIBDIR)/mechanism.f90 $(FSHAREDFLAGS) -o $(SHAREDLIBDIR)/mechanism.o -J$(SHAREDLIBDIR) -I$(SHAREDLIBDIR)
@@ -194,8 +195,8 @@ $(SHAREDLIB): $(MECHFILE) $(CONFIGDIR)/customRateFuncs.f90 $(SRC)/dataStructures
 # CLEANUP list
 
 CLEAN_EXEC  = $(AOUT)
-CLEAN_BUILD = $(addprefix *, .gcda .gcno .xml) $(OBJ)/*
-CLEAN_MECH  = $(SHAREDLIBDIR)/*
+CLEAN_BUILD = $(addprefix *, .gcda .gcno .xml) $(addprefix $(OBJ)/*, .o .mod)
+CLEAN_MECH  = $(addprefix $(SHAREDLIBDIR)/*, .o .mod) $(SHAREDLIBDIR)/mechanism.*
 CLEAN_PY    = build/*.pyc
 CLEAN_DOC   = $(addprefix doc/latex/*, .aux .bbl .blg .log .out .toc) \
               $(addprefix doc/figures/*, .png)
@@ -222,6 +223,7 @@ clean:
 	rm -rf build/__pycache__
 
 # ==================== Dependencies ==================== #
+# TODO: is this block still needed?
 
 atchem2.o : atchem2.f90 inputFunctions.o configFunctions.o dataStructures.o
 argparse.o : argparse.f90 dataStructures.o

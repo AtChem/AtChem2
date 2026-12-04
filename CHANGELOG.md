@@ -5,10 +5,14 @@ AtChem2 &mdash; CHANGELOG
 post v1.3
 ---------
 
+- review LaTeX workflows
+- fix codecov upload
 - fix minor recompilation issues during the build process
 - tidy makefiles and `build_atchem2.sh`
-- add support for Intel ifx, rationalize compilation flags
-
+- add support for Intel ifx (not tested), rationalize compilation flags
+- better install scripts
+- fix testing on macOS
+- add support for ARM architecture
 
 v1.3 (October 2026)
 -------------------

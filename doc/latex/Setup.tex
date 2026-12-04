@@ -15,11 +15,14 @@
 \section{Chemical Mechanism} \label{sec:chemical-mechanism}
 
 The chemical mechanism is the core of an atmospheric chemistry model. In AtChem2, the chemical
-mechanism file is written in \textbf{FACSIMILE format} and has the extension \texttt{.fac}. The
-format is used to describe chemical reactions in the commercial FACSIMILE Kinetic Modelling
-Software. Historically, this software and the format have been closely associated with the
-Master Chemical Mechanism. The \href{https://mcm.york.ac.uk/MCM/export}{extraction tool} on
-the MCM website generates \texttt{.fac} files that can be used directly in AtChem2
+mechanism file is written in \textbf{FACSIMILE format} and has the extension \texttt{.fac}; the
+user can assign any name to the \texttt{.fac} file, with the only caveat that the name not
+include whitespace characters.
+
+The FACSIMILE format is used to describe chemical reactions in the commercial FACSIMILE Kinetic
+Modelling Software. Historically, this software and its format have been closely associated
+with the Master Chemical Mechanism. The \href{https://mcm.york.ac.uk/MCM/export}{extraction
+  tool} on the MCM website generates \texttt{.fac} files that can be used directly in AtChem2
 (Sect.~\ref{subsec:mcm-extraction}).
 
 Since version 1.2.3, AtChem2 also supports the \textbf{KPP format} for chemical mechanisms. The

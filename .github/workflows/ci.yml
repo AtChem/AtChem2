@@ -61,30 +61,30 @@ jobs:
           # ubuntu-22
           # - { os: ubuntu-22.04, fortran: 9 }
           # - { os: ubuntu-22.04, fortran: 10 }
-          # - { os: ubuntu-22.04, fortran: 11 }
-          # - { os: ubuntu-22.04, fortran: 12 }
+          - { os: ubuntu-22.04, fortran: 11 }
+          - { os: ubuntu-22.04, fortran: 12 }
           # - { os: ubuntu-22.04-arm, fortran: 9 }
           # - { os: ubuntu-22.04-arm, fortran: 10 }
-          # - { os: ubuntu-22.04-arm, fortran: 11 }
-          # - { os: ubuntu-22.04-arm, fortran: 12 }
+          - { os: ubuntu-22.04-arm, fortran: 11 }
+          - { os: ubuntu-22.04-arm, fortran: 12 }
           # # ubuntu-24
           # - { os: ubuntu-24.04, fortran: 11 }
           # - { os: ubuntu-24.04, fortran: 12 }
           - { os: ubuntu-24.04, fortran: 13, coverage: true }
-          # - { os: ubuntu-24.04, fortran: 14 }
+          - { os: ubuntu-24.04, fortran: 14 }
           # - { os: ubuntu-24.04-arm, fortran: 11 }
           # - { os: ubuntu-24.04-arm, fortran: 12 }
-          # - { os: ubuntu-24.04-arm, fortran: 13 }
-          # - { os: ubuntu-24.04-arm, fortran: 14 }
+          - { os: ubuntu-24.04-arm, fortran: 13 }
+          - { os: ubuntu-24.04-arm, fortran: 14 }
           # ubuntu-26
           # - { os: ubuntu-26.04, fortran: 12 }
           # - { os: ubuntu-26.04, fortran: 13 }
-          # - { os: ubuntu-26.04, fortran: 14 }
-          # - { os: ubuntu-26.04, fortran: 15 }
+          - { os: ubuntu-26.04, fortran: 14 }
+          - { os: ubuntu-26.04, fortran: 15 }
           # - { os: ubuntu-26.04-arm, fortran: 12 }
           # - { os: ubuntu-26.04-arm, fortran: 13 }
-          # - { os: ubuntu-26.04-arm, fortran: 14 }
-          # - { os: ubuntu-26.04-arm, fortran: 15 }
+          - { os: ubuntu-26.04-arm, fortran: 14 }
+          - { os: ubuntu-26.04-arm, fortran: 15 }
           # macos-15
           # - { os: macos-15-intel, fortran: 12 }
           # - { os: macos-15-intel, fortran: 13 }
@@ -99,10 +99,10 @@ jobs:
           # - { os: macos-26-intel, fortran: 13 }
           # - { os: macos-26-intel, fortran: 14 }
           # - { os: macos-26-intel, fortran: 15 }
-          - { os: macos-26, fortran: 12 }
-          - { os: macos-26, fortran: 13 }
-          - { os: macos-26, fortran: 14 }
-          - { os: macos-26, fortran: 15 }
+          # - { os: macos-26, fortran: 12 }
+          # - { os: macos-26, fortran: 13 }
+          # - { os: macos-26, fortran: 14 }
+          # - { os: macos-26, fortran: 15 }
 
     permissions:
       contents: read
@@ -178,6 +178,18 @@ jobs:
             install_name_tool -change @rpath/libsundials_fnvecserial.2.dylib $PWD/cvode/lib/libsundials_fnvecserial.dylib atchem2 ;
             install_name_tool -change @rpath/libsundials_nvecserial.2.dylib $PWD/cvode/lib/libsundials_nvecserial.dylib atchem2 ;
           fi
+
+      - name: Symbols and bindings (diagnostic)
+        run: |
+          grep -m1 'model name' /proc/cpuinfo
+          grep -o -w -E 'avx2|fma|avx512f' /proc/cpuinfo | sort | uniq -c
+          echo "::group::undefined symbols"
+          nm -D --undefined-only atchem2 model/sharedlib/mechanism.so | awk '{print $2}' | sort -u
+          echo "::endgroup::"
+          echo "::group::bindings to the system libm"
+          LD_BIND_NOW=1 LD_DEBUG=bindings timeout 300 ./atchem2 2>&1 \
+            | grep -E "to .*libm\.so\.6" | sort | uniq -c | head -40 || true
+          echo "::endgroup::"
 
       # -------------------------------------------------------------
       # (5) Run the Testsuite with standard compilation flags and default

@@ -58,20 +58,25 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - { os: ubuntu-24.04, fortran: 14, variant: baseline }
+          - { os: ubuntu-24.04, fortran: 14, variant: shared-O0 }   # mechanism.so as before
+          - { os: ubuntu-24.04, fortran: 14, variant: exe-O1 }
+          - { os: ubuntu-24.04, fortran: 14, variant: novec }
+          - { os: ubuntu-24.04, fortran: 13, variant: baseline }    # control
           # ubuntu-22
           # - { os: ubuntu-22.04, fortran: 9 }
           # - { os: ubuntu-22.04, fortran: 10 }
-          - { os: ubuntu-22.04, fortran: 11 }
-          - { os: ubuntu-22.04, fortran: 12 }
+          # - { os: ubuntu-22.04, fortran: 11 }
+          # - { os: ubuntu-22.04, fortran: 12 }
           # - { os: ubuntu-22.04-arm, fortran: 9 }
           # - { os: ubuntu-22.04-arm, fortran: 10 }
           # - { os: ubuntu-22.04-arm, fortran: 11 }
           # - { os: ubuntu-22.04-arm, fortran: 12 }
           # ubuntu-24
-          - { os: ubuntu-24.04, fortran: 11 }
-          - { os: ubuntu-24.04, fortran: 12 }
-          - { os: ubuntu-24.04, fortran: 13, coverage: true }
-          - { os: ubuntu-24.04, fortran: 14 }
+          # - { os: ubuntu-24.04, fortran: 11 }
+          # - { os: ubuntu-24.04, fortran: 12 }
+          # - { os: ubuntu-24.04, fortran: 13, coverage: true }
+          # - { os: ubuntu-24.04, fortran: 14 }
           # - { os: ubuntu-24.04-arm, fortran: 11 }
           # - { os: ubuntu-24.04-arm, fortran: 12 }
           # - { os: ubuntu-24.04-arm, fortran: 13 }
@@ -79,8 +84,8 @@ jobs:
           # ubuntu-26
           # - { os: ubuntu-26.04, fortran: 12 }
           # - { os: ubuntu-26.04, fortran: 13 }
-          - { os: ubuntu-26.04, fortran: 14 }
-          - { os: ubuntu-26.04, fortran: 15 }
+          # - { os: ubuntu-26.04, fortran: 14 }
+          # - { os: ubuntu-26.04, fortran: 15 }
           # - { os: ubuntu-26.04-arm, fortran: 12 }
           # - { os: ubuntu-26.04-arm, fortran: 13 }
           # - { os: ubuntu-26.04-arm, fortran: 14 }
@@ -165,11 +170,21 @@ jobs:
       - name: Install Python and Fortran formatters
         run: pip install black fprettify
 
+      - name: Runner CPU (diagnostic)
+        run: |
+          grep -m1 'model name' /proc/cpuinfo
+          grep -o -w -E 'avx2|fma|avx512f' /proc/cpuinfo | sort | uniq -c
+          
       # -------------------------------------------------------------
       # (4) Build AtChem2 with standard compilation flags
       - name: Build AtChem2
         run: |
           cp tools/install/Makefile.skel Makefile
+          case "${{ matrix.variant }}" in
+            shared-O0) sed -i '/^FSHAREDFLAGS/ s/ \$(FF_OPT)//' Makefile ;;
+            exe-O1)    sed -i 's/^\(  FF_OPT *= \)-O2/\1-O1/' Makefile ;;
+            novec)     sed -i 's/^\(  FF_OPT *= \)-O2/\1-O2 -fno-tree-vectorize/' Makefile ;;
+          esac
           ./build/build_atchem2.sh --mechanism=./model/mechanism.fac --shared_lib=./model/sharedlib --configuration=./model/configuration --mcm=v3.3.1
           # macos only
           if [ "$RUNNER_OS" == "macOS" ] ; then
@@ -178,28 +193,7 @@ jobs:
             install_name_tool -change @rpath/libsundials_fnvecserial.2.dylib $PWD/cvode/lib/libsundials_fnvecserial.dylib atchem2 ;
             install_name_tool -change @rpath/libsundials_nvecserial.2.dylib $PWD/cvode/lib/libsundials_nvecserial.dylib atchem2 ;
           fi
-          
-      - name: Symbols and bindings (diagnostic)
-        run: |
-          echo "::group::maths symbols needed by the model"
-          for f in atchem2 model/sharedlib/mechanism.so; do
-            echo "== $f"
-            nm -D --undefined-only "$f" | awk '{print $NF}' \
-              | grep -E '^(exp|exp2|exp10|log|log2|log10|pow|sqrt|sin|cos|sincos|tan|atan|atan2|sinh|cosh|tanh|fmod|floor|round|lround|cbrt|hypot)(f|l)?(@.*)?$' | sort -u || true
-          done
-          echo "::endgroup::"
 
-          echo "::group::where the model's calls are bound"
-          timeout 300 env LD_BIND_NOW=1 LD_DEBUG=bindings LD_DEBUG_OUTPUT=/tmp/bind.txt ./atchem2 > /dev/null || true
-          cat /tmp/bind.txt* \
-            | sed -nE "s/.*binding file ([^ ]+) \[[0-9]+\] to ([^ ]+) \[[0-9]+\]: normal symbol .([^']+)'.*/\1 -> \2 : \3/p" \
-            | grep -E '^(\./atchem2|model/sharedlib/mechanism\.so|cvode/)' | sort -u > /tmp/bind.summary
-          echo "--- bound to the system libm (should be empty):"
-          grep 'libm\.so' /tmp/bind.summary || echo "(none)"
-          echo "--- bound to openlibm:"
-          grep 'libopenlibm' /tmp/bind.summary || echo "(none)"
-          echo "::endgroup::"
-          
       # -------------------------------------------------------------
       # (5) Run the Testsuite with standard compilation flags and default
       # model settings, then upload the log files as artifacts

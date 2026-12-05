@@ -59,10 +59,12 @@ jobs:
       matrix:
         include:
           - { os: ubuntu-24.04, fortran: 14, variant: baseline }
-          - { os: ubuntu-24.04, fortran: 14, variant: shared-O0 }   # mechanism.so as before
-          - { os: ubuntu-24.04, fortran: 14, variant: exe-O1 }
-          - { os: ubuntu-24.04, fortran: 14, variant: novec }
-          - { os: ubuntu-24.04, fortran: 13, variant: baseline }    # control
+          - { os: ubuntu-24.04, fortran: 14, variant: shared-novec }
+          - { os: ubuntu-24.04, fortran: 14, variant: shared-noslp }
+          - { os: ubuntu-24.04, fortran: 14, variant: shared-noloop }
+          - { os: ubuntu-24.04, fortran: 14, variant: mech-only }
+          - { os: ubuntu-24.04, fortran: 14, variant: custom-only }
+          - { os: ubuntu-24.04, fortran: 13, variant: baseline }
           # ubuntu-22
           # - { os: ubuntu-22.04, fortran: 9 }
           # - { os: ubuntu-22.04, fortran: 10 }
@@ -170,20 +172,17 @@ jobs:
       - name: Install Python and Fortran formatters
         run: pip install black fprettify
 
-      - name: Runner CPU (diagnostic)
-        run: |
-          grep -m1 'model name' /proc/cpuinfo
-          grep -o -w -E 'avx2|fma|avx512f' /proc/cpuinfo | sort | uniq -c
-          
       # -------------------------------------------------------------
       # (4) Build AtChem2 with standard compilation flags
       - name: Build AtChem2
         run: |
           cp tools/install/Makefile.skel Makefile
           case "${{ matrix.variant }}" in
-            shared-O0) sed -i '/^FSHAREDFLAGS/ s/ \$(FF_OPT)//' Makefile ;;
-            exe-O1)    sed -i 's/^\(  FF_OPT *= \)-O2/\1-O1/' Makefile ;;
-            novec)     sed -i 's/^\(  FF_OPT *= \)-O2/\1-O2 -fno-tree-vectorize/' Makefile ;;
+            shared-novec)  sed -i '/^FSHAREDFLAGS/ s/$/ -fno-tree-vectorize/' Makefile ;;
+            shared-noslp)  sed -i '/^FSHAREDFLAGS/ s/$/ -fno-tree-slp-vectorize/' Makefile ;;
+            shared-noloop) sed -i '/^FSHAREDFLAGS/ s/$/ -fno-tree-loop-vectorize/' Makefile ;;
+            mech-only)     sed -i '/mechanism\.f90 \$(FSHAREDFLAGS)/ s/\$(FSHAREDFLAGS)/$(FSHAREDFLAGS) -fno-tree-vectorize/' Makefile ;;
+            custom-only)   sed -i '/customRateFuncs\.f90 \$(FSHAREDFLAGS)/ s/\$(FSHAREDFLAGS)/$(FSHAREDFLAGS) -fno-tree-vectorize/' Makefile ;;
           esac
           ./build/build_atchem2.sh --mechanism=./model/mechanism.fac --shared_lib=./model/sharedlib --configuration=./model/configuration --mcm=v3.3.1
           # macos only

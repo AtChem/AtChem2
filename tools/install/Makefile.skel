@@ -157,7 +157,7 @@ $(AOUT): $(SRCS)
 	$(FORT_COMP) -o $(AOUT) -J$(OBJ) -I$(OBJ) $(SRCS) $(FFLAGS) $(LDFLAGS)
 
 # secondary makefile for the Testsuite
-include tests/Makefile
+-include tests/Makefile
 
 # ----------------------------------------------------
 # MECHANISM SHARED LIBRARY setup

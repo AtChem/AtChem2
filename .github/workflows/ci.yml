@@ -192,6 +192,12 @@ jobs:
             install_name_tool -change @rpath/libsundials_fnvecserial.2.dylib $PWD/cvode/lib/libsundials_fnvecserial.dylib atchem2 ;
             install_name_tool -change @rpath/libsundials_nvecserial.2.dylib $PWD/cvode/lib/libsundials_nvecserial.dylib atchem2 ;
           fi
+          
+      - name: Diagnostic
+        run: |
+          readelf -d model/sharedlib/mechanism.so | grep NEEDED
+          nm -D --undefined-only model/sharedlib/mechanism.so | awk '{print $NF}' | grep -E '_ZGV|mvec' || echo "no vector-libm symbols"
+          objdump -d model/sharedlib/mechanism.so | grep -c '_ZGV'
 
       # -------------------------------------------------------------
       # (5) Run the Testsuite with standard compilation flags and default

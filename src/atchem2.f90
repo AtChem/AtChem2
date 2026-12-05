@@ -3,7 +3,9 @@
 ! Copyright (c) 2009-2012 Chris Martin, Kasia Boronska, Jenny Young,
 ! Peter Jimack, Mike Pilling
 !
-! Copyright (c) 2017-2025 Sam Cox, Roberto Sommariva
+! Copyright (c) 2017-2020 Sam Cox, Roberto Sommariva
+!
+! Copyright (c) 2025 Alfred Mayhew
 !
 ! This file is part of the AtChem2 software package.
 !
@@ -150,7 +152,7 @@ PROGRAM ATCHEM2
   rout(:) = -1.0_DP
   rpar(:) = -1.0_DP
 
-  write (*, '(A)') 'AtChem2 v1.3'
+  write (*, '(A)') 'AtChem2 v1.3.1-dev'
   write (*,*)
   write (*, '(A)') '-------------'
   write (*, '(A)') ' Directories'

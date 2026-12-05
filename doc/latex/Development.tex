@@ -1,6 +1,6 @@
 % -----------------------------------------------------------------------------
 %
-% Copyright (c) 2017-2027 Sam Cox, Roberto Sommariva
+% Copyright (c) 2017-2026 Sam Cox, Roberto Sommariva
 %
 % This file is part of the AtChem2 software package.
 %
@@ -74,10 +74,15 @@ against known outputs. In addition, the \href{https://codecov.io}{Codecov} servi
 ensure that the Testsuite covers a significant fraction of the codebase (aiming for $>$90\%
 coverage) and a wide range of common configurations.
 
-There are five types of tests, which can be executed from the \maindir\ with the \verb|make|
-command. Note that the \emph{optional dependencies} must be installed in order to run the
-Testsuite -- see Sects.~\ref{subsec:optional-dependencies} and \ref{subsec:tests-optional} for
-details.
+AtChem2 has been tested continuosly on every Ubuntu Linux LTS release since 20.04 (Focal Fossa)
+and every major macOS release since 10.15 (Catalina), with every version of GNU
+\texttt{gfortran} since version 8. It has also been tested on a number of other Linux
+distributions, including Arch, CentOS, Debian, and Rocky.
+
+There are five types of tests in the Testsuite, which can be executed from the \maindir\ with
+the \verb|make| command. Note that the \emph{optional dependencies} must be installed in order
+to run the Testsuite -- see Sects.~\ref{subsec:optional-dependencies} and
+\ref{subsec:tests-optional} for details.
 
 \begin{itemize}
 \item The \textbf{Indent}, \textbf{Style} and \textbf{Python} tests check that the indentation
@@ -127,7 +132,7 @@ checks have passed'' on the GitHub PR page. Pull Requests should only be merged 
 \subsection{Adding new Unit tests} \label{subsec:adding-new-unit-tests}
 
 The Unit tests are in the \texttt{tests/unit\_tests/} directory and require the FRUIT optional
-dependency (which needs Ruby v3.0 or earlier, Sect.~\ref{subsec:optional-dependencies}). To add
+dependency (which needs Ruby v3.1 or earlier, Sect.~\ref{subsec:optional-dependencies}). To add
 new Unit tests, follow the procedure outlined below:
 
 \begin{itemize}

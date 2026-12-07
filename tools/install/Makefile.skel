@@ -113,6 +113,12 @@ else
 endif
 
 # flags for the chemical mechanism shared library
+#
+# TODO: the compilation flag `-fno-tree-slp-vectorize` prevents SLP
+# vectorisation from replacing pairs of exp() calls in the mechanism library
+# with glibc libmvec versions, bypassing openlibm (for gfortran >= 14,
+# x86-64). the change in the results is minimal but fail some tests. Revisit
+# after CVODE upgrade.
 FSHAREDFLAGS = $(FF_SOURCE) $(FF_WARN) $(FF_AUX) $(FF_OPT) $(FF_CHECK) $(FF_SHARED) -fno-tree-slp-vectorize
 
 # set the rpath flag

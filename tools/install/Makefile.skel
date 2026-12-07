@@ -113,7 +113,7 @@ else
 endif
 
 # flags for the chemical mechanism shared library
-FSHAREDFLAGS = $(FF_SOURCE) $(FF_WARN) $(FF_AUX) $(FF_OPT) $(FF_CHECK) $(FF_SHARED)
+FSHAREDFLAGS = $(FF_SOURCE) $(FF_WARN) $(FF_AUX) $(FF_OPT) $(FF_CHECK) $(FF_SHARED) -fno-tree-slp-vectorize
 
 # set the rpath flag
 ifeq ($(OS),Linux)

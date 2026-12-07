@@ -59,18 +59,18 @@ jobs:
       matrix:
         include:
           # # ubuntu-22
-          - { os: ubuntu-22.04, fortran: 9 }
-          - { os: ubuntu-22.04, fortran: 10 }
-          - { os: ubuntu-22.04, fortran: 11 }
-          - { os: ubuntu-22.04, fortran: 12 }
-          - { os: ubuntu-22.04-arm, fortran: 9 }
-          - { os: ubuntu-22.04-arm, fortran: 10 }
-          - { os: ubuntu-22.04-arm, fortran: 11 }
-          - { os: ubuntu-22.04-arm, fortran: 12 }
+          # - { os: ubuntu-22.04, fortran: 9 }
+          # - { os: ubuntu-22.04, fortran: 10 }
+          # - { os: ubuntu-22.04, fortran: 11 }
+          # - { os: ubuntu-22.04, fortran: 12 }
+          # - { os: ubuntu-22.04-arm, fortran: 9 }
+          # - { os: ubuntu-22.04-arm, fortran: 10 }
+          # - { os: ubuntu-22.04-arm, fortran: 11 }
+          # - { os: ubuntu-22.04-arm, fortran: 12 }
           # ubuntu-24
           # - { os: ubuntu-24.04, fortran: 11 }
           # - { os: ubuntu-24.04, fortran: 12 }
-          # - { os: ubuntu-24.04, fortran: 13, coverage: true }
+          - { os: ubuntu-24.04, fortran: 13, coverage: true }
           # - { os: ubuntu-24.04, fortran: 14 }
           # - { os: ubuntu-24.04-arm, fortran: 11 }
           # - { os: ubuntu-24.04-arm, fortran: 12 }
@@ -88,21 +88,21 @@ jobs:
           # macos-15
           # - { os: macos-15-intel, fortran: 12 }
           # - { os: macos-15-intel, fortran: 13 }
-          - { os: macos-15-intel, fortran: 14 }
-          - { os: macos-15-intel, fortran: 15 }
-          - { os: macos-15, fortran: 12 }
-          - { os: macos-15, fortran: 13 }
-          # - { os: macos-15, fortran: 14 }
-          # - { os: macos-15, fortran: 15 }
+          # - { os: macos-15-intel, fortran: 14 }
+          # - { os: macos-15-intel, fortran: 15 }
+          # - { os: macos-15, fortran: 12 }
+          # - { os: macos-15, fortran: 13 }
+          - { os: macos-15, fortran: 14 }
+          - { os: macos-15, fortran: 15 }
           # macos-26
-          - { os: macos-26-intel, fortran: 12 }
-          - { os: macos-26-intel, fortran: 13 }
-          # - { os: macos-26-intel, fortran: 14 }
-          # - { os: macos-26-intel, fortran: 15 }
-          # - { os: macos-26, fortran: 12 }
-          # - { os: macos-26, fortran: 13 }
-          - { os: macos-26, fortran: 14 }
-          - { os: macos-26, fortran: 15 }
+          # - { os: macos-26-intel, fortran: 12 }
+          # - { os: macos-26-intel, fortran: 13 }
+          - { os: macos-26-intel, fortran: 14 }
+          - { os: macos-26-intel, fortran: 15 }
+          - { os: macos-26, fortran: 12 }
+          - { os: macos-26, fortran: 13 }
+          # - { os: macos-26, fortran: 14 }
+          # - { os: macos-26, fortran: 15 }
 
     permissions:
       contents: read

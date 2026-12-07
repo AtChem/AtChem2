@@ -58,13 +58,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: ubuntu-24.04, fortran: 14, variant: baseline }
-          - { os: ubuntu-24.04, fortran: 14, variant: shared-novec }
-          - { os: ubuntu-24.04, fortran: 14, variant: shared-noslp }
-          - { os: ubuntu-24.04, fortran: 14, variant: shared-noloop }
-          - { os: ubuntu-24.04, fortran: 14, variant: mech-only }
-          - { os: ubuntu-24.04, fortran: 14, variant: custom-only }
-          - { os: ubuntu-24.04, fortran: 13, variant: baseline }
           # ubuntu-22
           # - { os: ubuntu-22.04, fortran: 9 }
           # - { os: ubuntu-22.04, fortran: 10 }
@@ -77,39 +70,39 @@ jobs:
           # ubuntu-24
           # - { os: ubuntu-24.04, fortran: 11 }
           # - { os: ubuntu-24.04, fortran: 12 }
-          # - { os: ubuntu-24.04, fortran: 13, coverage: true }
-          # - { os: ubuntu-24.04, fortran: 14 }
+          - { os: ubuntu-24.04, fortran: 13, coverage: true }
+          - { os: ubuntu-24.04, fortran: 14 }
           # - { os: ubuntu-24.04-arm, fortran: 11 }
           # - { os: ubuntu-24.04-arm, fortran: 12 }
-          # - { os: ubuntu-24.04-arm, fortran: 13 }
-          # - { os: ubuntu-24.04-arm, fortran: 14 }
+          - { os: ubuntu-24.04-arm, fortran: 13 }
+          - { os: ubuntu-24.04-arm, fortran: 14 }
           # ubuntu-26
           # - { os: ubuntu-26.04, fortran: 12 }
-          # - { os: ubuntu-26.04, fortran: 13 }
-          # - { os: ubuntu-26.04, fortran: 14 }
-          # - { os: ubuntu-26.04, fortran: 15 }
+          - { os: ubuntu-26.04, fortran: 13 }
+          - { os: ubuntu-26.04, fortran: 14 }
+          - { os: ubuntu-26.04, fortran: 15 }
           # - { os: ubuntu-26.04-arm, fortran: 12 }
-          # - { os: ubuntu-26.04-arm, fortran: 13 }
-          # - { os: ubuntu-26.04-arm, fortran: 14 }
-          # - { os: ubuntu-26.04-arm, fortran: 15 }
+          - { os: ubuntu-26.04-arm, fortran: 13 }
+          - { os: ubuntu-26.04-arm, fortran: 14 }
+          - { os: ubuntu-26.04-arm, fortran: 15 }
           # macos-15
           # - { os: macos-15-intel, fortran: 12 }
           # - { os: macos-15-intel, fortran: 13 }
           # - { os: macos-15-intel, fortran: 14 }
-          # - { os: macos-15-intel, fortran: 15 }
+          - { os: macos-15-intel, fortran: 15 }
           # - { os: macos-15, fortran: 12 }
           # - { os: macos-15, fortran: 13 }
           # - { os: macos-15, fortran: 14 }
-          # - { os: macos-15, fortran: 15 }
+          - { os: macos-15, fortran: 15 }
           # macos-26
           # - { os: macos-26-intel, fortran: 12 }
           # - { os: macos-26-intel, fortran: 13 }
           # - { os: macos-26-intel, fortran: 14 }
-          # - { os: macos-26-intel, fortran: 15 }
+          - { os: macos-26-intel, fortran: 15 }
           # - { os: macos-26, fortran: 12 }
           # - { os: macos-26, fortran: 13 }
           # - { os: macos-26, fortran: 14 }
-          # - { os: macos-26, fortran: 15 }
+          - { os: macos-26, fortran: 15 }
 
     permissions:
       contents: read
@@ -192,12 +185,6 @@ jobs:
             install_name_tool -change @rpath/libsundials_fnvecserial.2.dylib $PWD/cvode/lib/libsundials_fnvecserial.dylib atchem2 ;
             install_name_tool -change @rpath/libsundials_nvecserial.2.dylib $PWD/cvode/lib/libsundials_nvecserial.dylib atchem2 ;
           fi
-          
-      - name: Diagnostic
-        run: |
-          readelf -d model/sharedlib/mechanism.so | grep NEEDED
-          nm -D --undefined-only model/sharedlib/mechanism.so | awk '{print $NF}' | grep -E '_ZGV|mvec' || echo "no vector-libm symbols"
-          objdump -d model/sharedlib/mechanism.so | grep -c '_ZGV'
 
       # -------------------------------------------------------------
       # (5) Run the Testsuite with standard compilation flags and default

@@ -24,7 +24,7 @@ and use the model. AtChem2 requires the following software tools:
 
 \begin{itemize}
 \item a terminal with bash or another sh-compatible shell (e.g., zsh, the default shell in
-  macOS), and common unix utilities: wget, tar, zip, make, etc.
+  macOS), and common unix utilities: wget, tar, zip/unzip, make, etc.
 \item a text editor, such as Emacs, vim, Gedit, Kate, TextEdit, etc.
 \item a Fortran compiler -- the model compiles with GNU \texttt{gfortran} (version 4.8 or
   later) and with Intel \texttt{ifort} (version 17.0 or later) or \texttt{ifx}.\\
@@ -40,7 +40,7 @@ check the local documentation or ask the system administrator. In addition, AtCh
 following dependencies:
 
 \begin{itemize}
-\item CVODE -- requires cmake and a C compiler (gcc/clang)
+\item CVODE -- requires cmake and a C compiler (gcc, clang, etc)
 \item openlibm
 \item numdiff (optional)
 \item FRUIT (optional) -- requires Ruby v3.1 or earlier
@@ -138,6 +138,12 @@ the script \texttt{install\_openlibm.sh} in the \texttt{tools/install/} director
   \begin{Verbatim}[fontsize=\small]
   ./tools/install/install_openlibm.sh ~/AtChem-lib/
   \end{Verbatim}
+\item By default, openlibm is compiled with the default C compiler of the system. To use a
+  different compiler, set the environment variable \texttt{CC} when running the script. For
+  example, to use clang:
+  \begin{Verbatim}[fontsize=\small]
+  CC=clang ./tools/install/install_openlibm.sh ~/AtChem-lib/
+  \end{Verbatim}
 \end{enumerate}
 
 If the installation is successful, there is now an openlibm installation at
@@ -152,21 +158,22 @@ first time on macOS and it can be resolved in a similar way, as outlined in the
 \subsubsection{CVODE}
 
 AtChem2 uses the CVODE library, which is part of the open-source
-\href{https://computing.llnl.gov/projects/sundials}{SUNDIALS suite} \citep{hindmarsh_2005}, to
-solve the system of ordinary differential equations (ODE). The version of CVODE currently used
-in AtChem2 is v2.9.0 (part of SUNDIALS v2.7.0) and it can be installed using the script
+\href{https://computing.llnl.gov/projects/sundials}{SUNDIALS suite} \citep{hindmarsh_2005},
+to solve the system of ordinary differential equations (ODE). The version of CVODE currently
+used in AtChem2 is v2.9.0 (part of SUNDIALS v2.7.0) and it can be installed using the script
 \texttt{install\_cvode.sh} in the \texttt{tools/install/} directory.
 
 \begin{enumerate}
 \item Open the terminal. Move to the \maindir\ (\verb|cd ~/AtChem2/|).
-\item If using a compiler other than \texttt{gcc}, open the \texttt{install\_cvode.sh}
-  script with a text editor and change the following line:
-  \begin{Verbatim}[fontsize=\small]
-  -DCMAKE\_C\_COMPILER:FILEPATH=gcc \
-  \end{Verbatim}
 \item Run the installation script (change the \depdir\ path as needed):
   \begin{Verbatim}[fontsize=\small]
   ./tools/install/install_cvode.sh ~/AtChem-lib/
+  \end{Verbatim}
+\item By default, CVODE is compiled with the default C compiler of the system. To use a
+  different compiler, set the environment variable \texttt{CC} when running the script. For
+  example, to use clang:
+  \begin{Verbatim}[fontsize=\small]
+  CC=clang ./tools/install/install_cvode.sh ~/AtChem-lib/
   \end{Verbatim}
 \end{enumerate}
 
@@ -315,13 +322,14 @@ run the AtChem2 model, go to Chapts.~\ref{ch:setup} and \ref{ch:execution}.
 \subsection{Tests (optional)} \label{subsec:tests-optional}
 
 The \hyperref[sec:testsuite]{Testsuite} can be used to verify that AtChem2 has been installed
-correctly and works as intended. This step is not necessary, and the model can be used without
-problems even if the Testsuite is not run (in which case, the optional dependencies are not
-needed). For the users who want to contribute to the development of AtChem2
-(Chapt.~\ref{ch:development}), it is recommended to install the
-\hyperref[subsec:optional-dependencies]{optional dependencies} and regularly run the Testsuite.
+correctly and works as intended. Running it is optional: the model works equally well without
+it, and in that case the \hyperref[subsec:optional-dependencies]{optional dependencies} are not
+needed. Users who want to contribute to the development of AtChem2
+(Chapt.~\ref{ch:development}) are encouraged to install the optional dependencies and to run
+the Testsuite regularly.
 
-Open the terminal and execute one of the following commands from the \maindir:
+To run the Testsuite, open the terminal and execute one of the following commands from the
+\maindir:
 
 \begin{itemize}
 \item \verb|make alltests|: runs all the tests (requires numdiff and FRUIT).

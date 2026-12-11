@@ -64,20 +64,21 @@ strongly encouraged to follow the coding guidelines detailed in Sect.~\ref{sec:s
 % -------------------------------------------------------------------- %
 \section{Testsuite} \label{sec:testsuite}
 
-AtChem2 uses \href{https://github.com/features/actions}{GitHub Actions} for
-\underline{continuous integration} testing. This programming approach ensures that changes to
-the code do not unintentionally modify the behaviour and the results of the software. The
-Testsuite is located in the \texttt{tests/} directory\footnote{Called \texttt{travis/} in
-  versions 1.0--1.2.2, when the TravisCI service was used to run the Testsuite.} and consists
-of a series of tests and short model runs that check the model functionality and calculations
-against known outputs. In addition, the \href{https://codecov.io}{Codecov} service is used to
+AtChem2 uses \underline{continuous integration} (CI) testing, run through
+\href{https://github.com/features/actions}{GitHub Actions}, to ensure that changes to the code
+do not unintentionally modify the behaviour or the results of the model. The Testsuite is
+located in the \texttt{tests/} directory\footnote{Called \texttt{travis/} in versions
+  1.0--1.2.2, when the TravisCI service was used to run the Testsuite.} and consists of a
+series of tests and short model runs that check the model functionality and calculations
+against known outputs. Any proposed change to the codebase must pass the whole Testsuite before
+it can be accepted. In addition, the \href{https://codecov.io}{Codecov} service is used to
 ensure that the Testsuite covers a significant fraction of the codebase (aiming for $>$90\%
 coverage) and a wide range of common configurations.
 
-AtChem2 has been tested continuosly on every Ubuntu Linux LTS release since 20.04 (Focal Fossa)
-and every major macOS release since 10.15 (Catalina), with every version of GNU
-\texttt{gfortran} since version 8. It has also been tested on a number of other Linux
-distributions, including Arch, CentOS, Debian, and Rocky.
+CI testing has covered every Ubuntu Linux LTS release since 18.04 (Bionic Beaver) and every
+major macOS release since 10.14 (Mojave), with every version of GNU \texttt{gfortran} since
+version 7.5. The Testsuite has also been run successfully on a number of other Linux
+distributions, including Arch, CentOS, Debian, Fedora and Rocky.
 
 There are five types of tests in the Testsuite, which can be executed from the \maindir\ with
 the \verb|make| command. Note that the \emph{optional dependencies} must be installed in order

@@ -148,13 +148,6 @@ jobs:
       - name: Build AtChem2
         run: |
           cp tools/install/Makefile.skel Makefile
-          case "${{ matrix.variant }}" in
-            shared-novec)  sed -i '/^FSHAREDFLAGS/ s/$/ -fno-tree-vectorize/' Makefile ;;
-            shared-noslp)  sed -i '/^FSHAREDFLAGS/ s/$/ -fno-tree-slp-vectorize/' Makefile ;;
-            shared-noloop) sed -i '/^FSHAREDFLAGS/ s/$/ -fno-tree-loop-vectorize/' Makefile ;;
-            mech-only)     sed -i '/mechanism\.f90 \$(FSHAREDFLAGS)/ s/\$(FSHAREDFLAGS)/$(FSHAREDFLAGS) -fno-tree-vectorize/' Makefile ;;
-            custom-only)   sed -i '/customRateFuncs\.f90 \$(FSHAREDFLAGS)/ s/\$(FSHAREDFLAGS)/$(FSHAREDFLAGS) -fno-tree-vectorize/' Makefile ;;
-          esac
           ./build/build_atchem2.sh --mechanism=./model/mechanism.fac --shared_lib=./model/sharedlib --configuration=./model/configuration --mcm=v3.3.1
           # macos only
           if [ "$RUNNER_OS" == "macOS" ] ; then

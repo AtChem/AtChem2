@@ -5,14 +5,14 @@ AtChem2 &mdash; CHANGELOG
 post v1.3
 ---------
 
-- review LaTeX workflows
-- fix codecov upload
-- fix minor recompilation issues during the build process
+- fix Codecov upload and workflows authorization
+- review LaTeX workflows to compile and upload the user manual
 - tidy makefiles and `build_atchem2.sh`
-- add support for Intel ifx (not tested), rationalize compilation flags
-- better install scripts
-- fix testing on macOS
-- add support for ARM architecture
+- add checks and safeguards to the `Makefile` and to the installation scripts
+- add support for Intel `ifx` (_not tested_) and rationalize compilation flags in the `Makefile`
+- force linking to openlibm for CVODE, `atchem2` executable, chemical mechanism shared library (`mechanism.so`), and disable FMA contractions
+- fix testing failures on macOS, add support for ARM architecture, and implement a new testing matrix
+
 
 v1.3 (October 2026)
 -------------------
@@ -23,10 +23,10 @@ v1.3 (October 2026)
 - move the auto-generated Fortran mechanism files (`mechanism.*`) and the pre-compiled mechanism shared library (`mechanism.so`) from `model/configuration/` to `model/sharedlib/`
 - restructure the `Makefile` and fix a bug that prevented recompilation when the chemical mechanism file was modified
 - rename `tests/makefile.tests` to `tests/Makefile`
-- make the shell scripts more robust, and update to **openlibm v0.8.8**
+- make the shell scripts more robust; update to **openlibm v0.8.8**
 - allow use of the time variable `t` in custom Fortran functions
 - consolidate `.gitignore` files, and use `.gitkeep` where appropriate
-- reformat Python scripts using the [black](https://pypi.org/project/black) tool, and add a Python format test to the Testsuite
+- reformat Python scripts using the [black](https://pypi.org/project/black) tool; add a Python format test to the Testsuite
 - nudge migration to Python v3
 - streamline the Github Actions workflows, and make them more robust
 - move the script to generate the user manual (`make_manual_pdf.sh`) from `tools/` to `doc/`
@@ -46,7 +46,7 @@ v1.2.3 (May 2025)
 - implement user-defined custom Fortran functions
 - add option to run AtChem2 in a [Docker](https://www.docker.com/) container (_experimental_)
 - major revision of the AtChem2 manual
-- minor changes (mostly cosmetic) to various scripts, and consolidation of `.gitignore` files
+- minor changes (mostly cosmetic) to various scripts; consolidation of `.gitignore` files
 - implement new workflows to automatically compile and upload the pdf of the user manual via GitHub Actions
 
 
@@ -64,11 +64,11 @@ v1.2.2 (May 2023)
 - add missing comments and tidy several Fortran source files
 - fix error handling for the RO2 sum in `build/mech_converter.py`
 - update and tidy the `.py` and `.sh` scripts in the `tools/` directory
-- update `.gitignore` files, and remove the extension from the `LICENSE` file (per convention)
+- update `.gitignore` files; remove the extension from the `LICENSE` file (per convention)
 - move and rename the example chemical mechanism file (`mcm/mechanism_test.fac`) to `model/mechanism.fac`
 - move and rename the script to generate the user manual (`doc/make_pdf.sh`) to `tools/make_manual_pdf.sh`
 - rename the versioning script `version.sh` to `update_version_number.sh`
-- update the `*.md` files, and add _Buy Me a Coffee_ button to the `README.md` file
+- update the `*.md` files; add _Buy Me a Coffee_ button to the `README.md` file
 - several updates to the user manual (including new MCM website at Uni. York) and other minor fixes
 
 

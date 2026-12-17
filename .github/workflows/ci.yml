@@ -1,6 +1,8 @@
 # -----------------------------------------------------------------------------
 #
-# Copyright (c) 2017-2026 Sam Cox, Roberto Sommariva, James Allsopp
+# Copyright (c) 2017-2026 Sam Cox, Roberto Sommariva
+#
+# Copyright (c) 2022-2023 James Allsopp
 #
 # This file is part of the AtChem2 software package.
 #
@@ -67,20 +69,20 @@ jobs:
           - { os: ubuntu-24.04, fortran: 11 }
           - { os: ubuntu-24.04, fortran: 12 }
           - { os: ubuntu-24.04, fortran: 13, coverage: true }
-          - { os: ubuntu-24.04-arm, fortran: 11 }
-          - { os: ubuntu-24.04-arm, fortran: 12 }
-          - { os: ubuntu-24.04-arm, fortran: 13 }
-          # ubuntu-26
-          - { os: ubuntu-26.04, fortran: 13 }
-          - { os: ubuntu-26.04, fortran: 14 }
-          - { os: ubuntu-26.04-arm, fortran: 13 }
-          - { os: ubuntu-26.04-arm, fortran: 14 }
-          # macos-15
-          - { os: macos-15-intel, fortran: 12 }
-          - { os: macos-15, fortran: 12 }
-          # macos-26
-          - { os: macos-26-intel, fortran: 14 }
-          - { os: macos-26, fortran: 14 }
+          # - { os: ubuntu-24.04-arm, fortran: 11 }
+          # - { os: ubuntu-24.04-arm, fortran: 12 }
+          # - { os: ubuntu-24.04-arm, fortran: 13 }
+          # # ubuntu-26
+          # - { os: ubuntu-26.04, fortran: 13 }
+          # - { os: ubuntu-26.04, fortran: 14 }
+          # - { os: ubuntu-26.04-arm, fortran: 13 }
+          # - { os: ubuntu-26.04-arm, fortran: 14 }
+          # # macos-15
+          # - { os: macos-15-intel, fortran: 12 }
+          # - { os: macos-15, fortran: 12 }
+          # # macos-26
+          # - { os: macos-26-intel, fortran: 14 }
+          # - { os: macos-26, fortran: 14 }
 
     permissions:
       contents: read

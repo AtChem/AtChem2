@@ -151,7 +151,7 @@ printf "\n--> Using %s\n" "$PY_BIN"
 # compile the chemical mechanism shared library (`mechanism.so`)
 printf "\n--> Compiling chemical mechanism shared library...\n\n"
 if ! make sharedlib PYTHON_BIN="$PY_BIN" MECHFILE="$MECHF" CONFIGDIR="$CONFIGD" \
-                    SHAREDLIBDIR="$SHAREDLIBD" MCM_VERS="$MCMV"; then
+                    SHAREDLIBDIR="$SHAREDLIBD" MCM_VERSION="$MCMV"; then
     printf "\n[FAIL] Check error message for details.\n" >&2
     exit 1
 fi

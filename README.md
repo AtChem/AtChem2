@@ -32,11 +32,11 @@ AtChem2 compiles and runs on both Linux/Unix and macOS: it implements a continuo
 
 AtChem2 requires a number of tools and dependencies:
 
-- an **sh**-compatible shell (e.g., bash, zsh) with **make**, and standard unix utilities.
+- an **sh**-compatible shell (e.g., bash, zsh) with **make**, and standard unix utilities (e.g., wget, tar, zip/unzip).
 - a **Fortran** compiler: GNU `gfortran` (default) or Intel `ifort`/`ifx`.
-- the **CVODE** library (part of [SUNDIALS](https://computing.llnl.gov/projects/sundials)); compilation of CVODE also requires **cmake** and **gcc**.
-- the **openlibm** library.
-- **Python** (v3 recommended, but works with v2).
+- the **CVODE** library (part of [SUNDIALS](https://computing.llnl.gov/projects/sundials)). Compilation of CVODE requires **cmake** and a **C** compiler, such as `gcc` (default) or `clang`.
+- the **openlibm** library (must be installed _before_ CVODE).
+- **Python** (version 3 recommended).
 
 Optionally, **numdiff**, **FRUIT** (which requires **Ruby** v3.1 or earlier) need to be installed in order to run the Testsuite.
 

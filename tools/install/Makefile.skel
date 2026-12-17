@@ -132,7 +132,6 @@ else
 endif
 
 # set the CVODE and openlibm compilation flags
-<<<<<<< HEAD
 LDFLAGS = -L$(CVODELIBDIR) -L$(OPENLIBMDIR) $(RPATHFLAGS) \
           -lopenlibm \
           -lsundials_fcvode_mod \

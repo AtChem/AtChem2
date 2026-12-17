@@ -3,7 +3,7 @@
 #
 # Copyright (c) 2017-2026 Sam Cox, Roberto Sommariva
 #
-# Copyright (c) 2026 Neil Butcher
+# Copyright (c) 2025-2026 Neil Butcher
 #
 # This file is part of the AtChem2 software package.
 #
@@ -132,7 +132,7 @@ if ! cmake -DCMAKE_INSTALL_PREFIX="$DEP_DIR/$INSTALL_DIR" \
       -DEXAMPLES_ENABLE:BOOL=OFF \
       -DCMAKE_MACOSX_RPATH:BOOL=ON \
       -DBUILD_FORTRAN_MODULE_INTERFACE:BOOL=ON \
-      ..
+      ..; then
     printf "\n[cvode] cmake --> FAIL\n"
     exit 1
 fi

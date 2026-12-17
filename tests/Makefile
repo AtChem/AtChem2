@@ -8,7 +8,7 @@
 #
 # Copyright (c) 2022-2023 James Allsopp
 #
-# Copyright (c) 2026 Neil Butcher
+# Copyright (c) 2025-2026 Neil Butcher
 #
 # This file is part of the AtChem2 software package.
 #

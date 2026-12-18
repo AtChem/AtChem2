@@ -5,6 +5,8 @@
 !
 ! Copyright (c) 2017-2025 Sam Cox, Roberto Sommariva
 !
+! Copyright (c) 2020-2025 Alfred Mayhew
+!
 ! This file is part of the AtChem2 software package.
 !
 ! This file is licensed under the MIT license, which can be found in the file
@@ -43,8 +45,6 @@ module types_mod
   type reaction_frequency_pair
     integer(kind=NPI) :: reaction
     integer(kind=NPI) :: frequency
-    ! stoich was added in Jan 2025 by Alfred Mayhew to allow proper output of rates for reactions
-    ! involving non-integer stoichiometry (instead of using frequency)
     real(kind=DP) :: stoich
   end type reaction_frequency_pair
 

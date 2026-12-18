@@ -74,15 +74,15 @@ fi
 rm -f "$OPENLIBM_ARCHIVE"
 
 # compile and install openlibm
-cd "${OPENLIBM_RELEASE}" || exit 1
+cd "$OPENLIBM_RELEASE" || exit 1
 if ! make -j4 CC="$C_COMP -ffp-contract=off" ; then
     printf "\n[openlibm] make --> FAIL\n"
     exit 1
 fi
-cd "${DEP_DIR}" || exit 1
-mv "${OPENLIBM_RELEASE}" "$INSTALL_DIR" || exit 1
+cd "$DEP_DIR" || exit 1
+mv "$OPENLIBM_RELEASE" "$INSTALL_DIR" || exit 1
 
 # ==================================================================== #
 
-printf "\n[openlibm] version %s installed in %s\n" "$OPENLIBM_VERSION" "$DEP_DIR/$INSTALL_DIR"
+printf "\n[openlibm] version %s installed in %s\n\n" "$OPENLIBM_VERSION" "$DEP_DIR/$INSTALL_DIR"
 exit 0

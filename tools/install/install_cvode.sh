@@ -3,6 +3,8 @@
 #
 # Copyright (c) 2017-2026 Sam Cox, Roberto Sommariva
 #
+# Copyright (c) 2025-2026 Neil Butcher
+#
 # This file is part of the AtChem2 software package.
 #
 # This file is licensed under the MIT license, which can be found in the file
@@ -38,7 +40,7 @@
 #   ./install_cvode.sh ~/path/to/dependencies/directory /path/to/fortran/compiler
 # -------------------------------------------------------------------- #
 
-SUNDIALS_VERSION="2.7.0"
+SUNDIALS_VERSION="7.5.0"
 
 # ==================================================================== #
 
@@ -73,9 +75,13 @@ fi
 # set C compiler
 C_COMP=${CC:-cc}
 
-# check that openlibm is installed
+# check that openlibm is installed and find path to openlibm library
 OPENLIBM_DIR="$DEP_DIR/openlibm"
-if ! ls "$OPENLIBM_DIR"/libopenlibm.* >/dev/null 2>&1 ; then
+if [ -f "$OPENLIBM_DIR/libopenlibm.so" ] ; then
+    OPENLIBM_LIB="$OPENLIBM_DIR/libopenlibm.so"
+elif [ -f "$OPENLIBM_DIR/libopenlibm.dylib" ] ; then
+    OPENLIBM_LIB="$OPENLIBM_DIR/libopenlibm.dylib"
+else
     printf "\n[cvode] openlibm not found in %s" "$OPENLIBM_DIR"
     printf "\n        --> to install openlibm, run the script \`install_openlibm.sh\`\n"
     exit 1
@@ -112,12 +118,12 @@ rm -f "$SUNDIALS_ARCHIVE"
 cd "$SUNDIALS_RELEASE" || exit 1
 CVODE_VERSION=$(grep cvodelib_VERSION CMakeLists.txt | cut -d '"' -f2)
 mkdir build/ && cd build/ || exit 1
-export CMAKE_POLICY_VERSION_MINIMUM=3.5 # needed with CMake 4.x (SUNDIALS v2.7.0 only)
 if ! cmake -DCMAKE_INSTALL_PREFIX="$DEP_DIR/$INSTALL_DIR" \
+           -DCMAKE_BUILD_TYPE=Release \
            -DCMAKE_C_COMPILER:FILEPATH="$C_COMP" \
            -DCMAKE_C_FLAGS="-ffp-contract=off" \
            -DCMAKE_Fortran_COMPILER="$FORT_COMP" \
-           -DUSE_GENERIC_MATH:BOOL=OFF \
+           -DSUNDIALS_MATH_LIBRARY="$OPENLIBM_LIB" \
            -DCMAKE_SHARED_LINKER_FLAGS="-L$OPENLIBM_DIR -lopenlibm" \
            -DBUILD_ARKODE:BOOL=OFF \
            -DBUILD_CVODE:BOOL=ON \
@@ -125,10 +131,14 @@ if ! cmake -DCMAKE_INSTALL_PREFIX="$DEP_DIR/$INSTALL_DIR" \
            -DBUILD_IDA:BOOL=OFF \
            -DBUILD_IDAS:BOOL=OFF \
            -DBUILD_KINSOL:BOOL=OFF \
-           -DLAPACK_ENABLE:BOOL=OFF \
-           -DFCMIX_ENABLE:BOOL=ON \
-           -DEXAMPLES_ENABLE:BOOL=OFF \
+           -DENABLE_LAPACK:BOOL=OFF \
+           -DSUNDIALS_PRECISION=double \
+           -DSUNDIALS_INDEX_SIZE=64 \
+           -DEXAMPLES_ENABLE_C:BOOL=OFF \
+           -DEXAMPLES_ENABLE_CXX:BOOL=OFF \
+           -DEXAMPLES_ENABLE_F2003:BOOL=OFF \
            -DCMAKE_MACOSX_RPATH:BOOL=ON \
+           -DBUILD_FORTRAN_MODULE_INTERFACE:BOOL=ON \
            .. ; then
     printf "\n[cvode] cmake --> FAIL\n"
     exit 1
@@ -143,9 +153,10 @@ if ! make install ; then
     printf "\n[cvode] make install --> FAIL\n"
     exit 1
 fi
+cd "$DEP_DIR" || exit 1
 rm -rf "$SUNDIALS_RELEASE"
 
 # ==================================================================== #
 
-printf "\n[cvode] version %s installed in %s\n" "$CVODE_VERSION" "$DEP_DIR/$INSTALL_DIR"
+printf "\n[cvode] version %s installed in %s\n\n" "$CVODE_VERSION" "$DEP_DIR/$INSTALL_DIR"
 exit 0

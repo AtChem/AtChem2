@@ -8,6 +8,8 @@
 #
 # Copyright (c) 2022-2023 James Allsopp
 #
+# Copyright (c) 2025-2026 Neil Butcher
+#
 # This file is part of the AtChem2 software package.
 #
 # This file is licensed under the MIT license, which can be found in the file
@@ -30,6 +32,7 @@ INTELC = ifx
 # Set the dependencies paths. Use full paths, not relative paths.
 # For example: $(HOME)/path/to/dependencies/directory/cvode/lib
 CVODELIBDIR = cvode/lib
+CVODEOBJDIR = cvode/fortran
 OPENLIBMDIR = openlibm
 FRUITDIR    = fruit_3.4.3
 
@@ -130,8 +133,17 @@ endif
 
 # set the CVODE and openlibm compilation flags
 LDFLAGS = -L$(CVODELIBDIR) -L$(OPENLIBMDIR) $(RPATHFLAGS) \
-          -lopenlibm -lsundials_fcvode -lsundials_cvode -lsundials_fnvecserial \
-          -lsundials_nvecserial -ldl
+          -lopenlibm \
+          -lsundials_fcvode_mod \
+          -lsundials_fnvecserial_mod \
+          -lsundials_fcore_mod \
+          -lsundials_fsunlinsolspgmr_mod \
+          -lsundials_fsunmatrixband_mod \
+          -lsundials_fsunlinsoldense_mod \
+          -lsundials_fsunmatrixdense_mod \
+          -lsundials_cvode \
+          -lsundials_nvecserial \
+          -ldl
 
 # extra space in a binary header to allow adjustments to library paths
 ifeq ($(OS),Darwin)
@@ -160,7 +172,7 @@ SRCS = $(CORE_SRCS) $(SRC)/atchem2.f90
 # the executable is rebuilt every time one of the fortran files (in $SRCS)
 # is modified
 $(AOUT): $(SRCS)
-	$(FORT_COMP) -o $(AOUT) -J$(OBJ) -I$(OBJ) $(SRCS) $(FFLAGS) $(LDFLAGS)
+	$(FORT_COMP) -o $(AOUT) -J$(OBJ) -I$(OBJ) -I$(CVODEOBJDIR) $(SRCS) $(FFLAGS) $(LDFLAGS)
 
 # secondary makefile for the Testsuite
 -include tests/Makefile

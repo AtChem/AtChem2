@@ -8,6 +8,8 @@
 #
 # Copyright (c) 2022-2023 James Allsopp
 #
+# Copyright (c) 2025-2026 Neil Butcher
+#
 # This file is part of the AtChem2 software package.
 #
 # This file is licensed under the MIT license, which can be found in the file
@@ -53,7 +55,7 @@ $(UNITTESTDIR)/fruit_basket_gen.f90 : $(unittest_code)
 
 # build `fruit_driver.exe` from the individual unit tests
 $(fruit_driver) : $(all_unittest_code)
-	$(FORT_COMP) -o $(fruit_driver) -J$(OBJ) -I$(OBJ) $(all_unittest_code) $(FFLAGS) $(LDFLAGS)
+	$(FORT_COMP) -o $(fruit_driver) -J$(OBJ) -I$(OBJ) -I$(CVODEOBJDIR) $(all_unittest_code) $(FFLAGS) $(LDFLAGS)
 
 # ============================== Model tests ============================== #
 

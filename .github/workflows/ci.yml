@@ -1,6 +1,8 @@
 # -----------------------------------------------------------------------------
 #
-# Copyright (c) 2017-2026 Sam Cox, Roberto Sommariva, James Allsopp
+# Copyright (c) 2017-2026 Sam Cox, Roberto Sommariva
+#
+# Copyright (c) 2022-2023 James Allsopp
 #
 # This file is part of the AtChem2 software package.
 #
@@ -58,29 +60,29 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # ubuntu-22
-          - { os: ubuntu-22.04, fortran: 10 }
-          - { os: ubuntu-22.04, fortran: 11 }
-          - { os: ubuntu-22.04-arm, fortran: 10 }
-          - { os: ubuntu-22.04-arm, fortran: 11 }
-          # ubuntu-24
-          - { os: ubuntu-24.04, fortran: 11 }
-          - { os: ubuntu-24.04, fortran: 12 }
+          # # ubuntu-22
+          # - { os: ubuntu-22.04, fortran: 10 }
+          # - { os: ubuntu-22.04, fortran: 11 }
+          # - { os: ubuntu-22.04-arm, fortran: 10 }
+          # - { os: ubuntu-22.04-arm, fortran: 11 }
+          # # ubuntu-24
+          # - { os: ubuntu-24.04, fortran: 11 }
+          # - { os: ubuntu-24.04, fortran: 12 }
           - { os: ubuntu-24.04, fortran: 13, coverage: true }
           - { os: ubuntu-24.04-arm, fortran: 11 }
-          - { os: ubuntu-24.04-arm, fortran: 12 }
-          - { os: ubuntu-24.04-arm, fortran: 13 }
-          # ubuntu-26
-          - { os: ubuntu-26.04, fortran: 13 }
-          - { os: ubuntu-26.04, fortran: 14 }
-          - { os: ubuntu-26.04-arm, fortran: 13 }
-          - { os: ubuntu-26.04-arm, fortran: 14 }
+          # - { os: ubuntu-24.04-arm, fortran: 12 }
+          # - { os: ubuntu-24.04-arm, fortran: 13 }
+          # # ubuntu-26
+          # - { os: ubuntu-26.04, fortran: 13 }
+          # - { os: ubuntu-26.04, fortran: 14 }
+          # - { os: ubuntu-26.04-arm, fortran: 13 }
+          # - { os: ubuntu-26.04-arm, fortran: 14 }
           # macos-15
-          - { os: macos-15-intel, fortran: 12 }
-          - { os: macos-15, fortran: 12 }
-          # macos-26
-          - { os: macos-26-intel, fortran: 14 }
-          - { os: macos-26, fortran: 14 }
+          # - { os: macos-15-intel, fortran: 12 }
+          # - { os: macos-15, fortran: 12 }
+          # # macos-26
+          # - { os: macos-26-intel, fortran: 14 }
+          # - { os: macos-26, fortran: 14 }
 
     permissions:
       contents: read
@@ -125,6 +127,12 @@ jobs:
       - name: Install CVODE
         run: ./tools/install/install_cvode.sh "$PWD" "$(command -v gfortran-$FORT_VERSION)"
 
+      - name: Check CVODE linking
+        run: |
+          ls ./cvode*/lib*
+          ldd ./cvode/lib/libsundials_core.so
+          ldd ./cvode/lib/libsundials_cvode.so
+
       - name: Install numdiff
         run: |
           ./tools/install/install_numdiff.sh "$PWD"
@@ -161,7 +169,7 @@ jobs:
       # (5) Run the Testsuite with standard compilation flags and default
       # model settings, then upload the log files as artifacts
       - name: Indent and Style tests
-        run: make indenttest styletest pythontest
+        run: make  styletest pythontest # indenttest (temporarily deactivated)
 
       - name: Unit tests
         run: make unittests

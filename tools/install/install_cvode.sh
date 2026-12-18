@@ -75,9 +75,13 @@ fi
 # set C compiler
 C_COMP=${CC:-cc}
 
-# check that openlibm is installed
+# check that openlibm is installed and find path to openlibm library
 OPENLIBM_DIR="$DEP_DIR/openlibm"
-if ! ls "$OPENLIBM_DIR"/libopenlibm.* >/dev/null 2>&1 ; then
+if [ -f "$OPENLIBM_DIR/libopenlibm.so" ] ; then
+    OPENLIBM_LIB="$OPENLIBM_DIR/libopenlibm.so"
+elif [ -f "$OPENLIBM_DIR/libopenlibm.dylib" ] ; then
+    OPENLIBM_LIB="$OPENLIBM_DIR/libopenlibm.dylib"
+else
     printf "\n[cvode] openlibm not found in %s" "$OPENLIBM_DIR"
     printf "\n        --> to install openlibm, run the script \`install_openlibm.sh\`\n"
     exit 1
@@ -119,7 +123,7 @@ if ! cmake -DCMAKE_INSTALL_PREFIX="$DEP_DIR/$INSTALL_DIR" \
            -DCMAKE_C_COMPILER:FILEPATH="$C_COMP" \
            -DCMAKE_C_FLAGS="-ffp-contract=off" \
            -DCMAKE_Fortran_COMPILER="$FORT_COMP" \
-           -DSUNDIALS_MATH_LIBRARY="-L$OPENLIBM_DIR -lopenlibm" \
+           -DSUNDIALS_MATH_LIBRARY="$OPENLIBM_LIB" \
            -DCMAKE_SHARED_LINKER_FLAGS="-L$OPENLIBM_DIR -lopenlibm" \
            -DBUILD_ARKODE:BOOL=OFF \
            -DBUILD_CVODE:BOOL=ON \

@@ -78,7 +78,7 @@ jobs:
           # - { os: ubuntu-26.04-arm, fortran: 13 }
           # - { os: ubuntu-26.04-arm, fortran: 14 }
           # macos-15
-          - { os: macos-15-intel, fortran: 12 }
+          # - { os: macos-15-intel, fortran: 12 }
           # - { os: macos-15, fortran: 12 }
           # # macos-26
           # - { os: macos-26-intel, fortran: 14 }

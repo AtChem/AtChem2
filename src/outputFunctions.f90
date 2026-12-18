@@ -3,7 +3,11 @@
 ! Copyright (c) 2009-2012 Chris Martin, Kasia Boronska, Jenny Young,
 ! Peter Jimack, Mike Pilling
 !
-! Copyright (c) 2017-2025 Sam Cox, Roberto Sommariva, Neil Butcher
+! Copyright (c) 2017-2023 Sam Cox, Roberto Sommariva
+!
+! Copyright (c) 2020-2025 Alfred Mayhew
+!
+! Copyright (c) 2025-2026 Neil Butcher
 !
 ! This file is part of the AtChem2 software package.
 !

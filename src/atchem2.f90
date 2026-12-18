@@ -5,9 +5,7 @@
 !
 ! Copyright (c) 2017-2026 Sam Cox, Roberto Sommariva
 !
-! Copyright (c) 2025 Alfred Mayhew
-!
-! Copyright (c) 2026 Neil Butcher
+! Copyright (c) 2025-2026 Alfred Mayhew, Neil Butcher
 !
 ! This file is part of the AtChem2 software package.
 !

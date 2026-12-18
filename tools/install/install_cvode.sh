@@ -119,7 +119,7 @@ if ! cmake -DCMAKE_INSTALL_PREFIX="$DEP_DIR/$INSTALL_DIR" \
            -DCMAKE_C_COMPILER:FILEPATH="$C_COMP" \
            -DCMAKE_C_FLAGS="-ffp-contract=off" \
            -DCMAKE_Fortran_COMPILER="$FORT_COMP" \
-#           -DUSE_GENERIC_MATH:BOOL=OFF \
+           -DSUNDIALS_MATH_LIBRARY="-L$OPENLIBM_DIR -lopenlibm" \
            -DCMAKE_SHARED_LINKER_FLAGS="-L$OPENLIBM_DIR -lopenlibm" \
            -DBUILD_ARKODE:BOOL=OFF \
            -DBUILD_CVODE:BOOL=ON \
@@ -135,7 +135,7 @@ if ! cmake -DCMAKE_INSTALL_PREFIX="$DEP_DIR/$INSTALL_DIR" \
            -DEXAMPLES_ENABLE_F2003:BOOL=OFF \
            -DCMAKE_MACOSX_RPATH:BOOL=ON \
            -DBUILD_FORTRAN_MODULE_INTERFACE:BOOL=ON \
-           ..; then
+           .. ; then
     printf "\n[cvode] cmake --> FAIL\n"
     exit 1
 fi
@@ -149,9 +149,10 @@ if ! make install ; then
     printf "\n[cvode] make install --> FAIL\n"
     exit 1
 fi
+cd "$DEP_DIR" || exit 1
 rm -rf "$SUNDIALS_RELEASE"
 
 # ==================================================================== #
 
-printf "\n[cvode] version %s installed in %s\n" "$CVODE_VERSION" "$DEP_DIR/$INSTALL_DIR"
+printf "\n[cvode] version %s installed in %s\n\n" "$CVODE_VERSION" "$DEP_DIR/$INSTALL_DIR"
 exit 0

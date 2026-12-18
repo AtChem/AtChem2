@@ -71,7 +71,7 @@ fi
 rm -f "$NUMDIFF_ARCHIVE"
 
 # compile and install numdiff
-cd "${NUMDIFF_RELEASE}" || exit 1
+cd "$NUMDIFF_RELEASE" || exit 1
 C_STD="-g -O2 -std=gnu11" # C11 standard, for newer compilers
 if ! ./configure --prefix="$DEP_DIR/$INSTALL_DIR" CFLAGS="$C_STD" --disable-nls ; then
     printf "\n[numdiff] configure --> FAIL\n"
@@ -87,11 +87,12 @@ if ! make install ; then
     printf "\n[numdiff] make install --> FAIL\n"
     exit 1
 fi
+cd "$DEP_DIR" || exit 1
 rm -rf "$NUMDIFF_RELEASE"
 
 # ==================================================================== #
 
 printf "\n[numdiff] version %s installed in %s" "$NUMDIFF_VERSION" "$DEP_DIR/$INSTALL_DIR"
 printf "\n          1. add path to the numdiff binary to ~/.bash_profile or ~/.profile"
-printf "\n          2. restart terminal, then type \`which numdiff\` to check the installation\n"
+printf "\n          2. restart terminal, then type \`which numdiff\` to check the installation\n\n"
 exit 0

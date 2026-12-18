@@ -114,25 +114,28 @@ rm -f "$SUNDIALS_ARCHIVE"
 cd "$SUNDIALS_RELEASE" || exit 1
 CVODE_VERSION=$(grep cvodelib_VERSION CMakeLists.txt | cut -d '"' -f2)
 mkdir build/ && cd build/ || exit 1
-#export CMAKE_POLICY_VERSION_MINIMUM=3.5 # needed with CMake 4.x (SUNDIALS v2.7.0 only)
 if ! cmake -DCMAKE_INSTALL_PREFIX="$DEP_DIR/$INSTALL_DIR" \
-      -DCMAKE_C_COMPILER:FILEPATH="$C_COMP" \
-      -DCMAKE_C_FLAGS="-ffp-contract=off" \
-      -DCMAKE_Fortran_COMPILER="$FORT_COMP" \
-      -DUSE_GENERIC_MATH:BOOL=OFF \
-      -DCMAKE_SHARED_LINKER_FLAGS="-L$OPENLIBM_DIR -lopenlibm" \
-      -DBUILD_ARKODE:BOOL=OFF \
-      -DBUILD_CVODE:BOOL=ON \
-      -DBUILD_CVODES:BOOL=OFF \
-      -DBUILD_IDA:BOOL=OFF \
-      -DBUILD_IDAS:BOOL=OFF \
-      -DBUILD_KINSOL:BOOL=OFF \
-      -DLAPACK_ENABLE:BOOL=OFF \
-      -DFCMIX_ENABLE:BOOL=ON \
-      -DEXAMPLES_ENABLE:BOOL=OFF \
-      -DCMAKE_MACOSX_RPATH:BOOL=ON \
-      -DBUILD_FORTRAN_MODULE_INTERFACE:BOOL=ON \
-      ..; then
+           -DCMAKE_BUILD_TYPE=Release \
+           -DCMAKE_C_COMPILER:FILEPATH="$C_COMP" \
+           -DCMAKE_C_FLAGS="-ffp-contract=off" \
+           -DCMAKE_Fortran_COMPILER="$FORT_COMP" \
+#           -DUSE_GENERIC_MATH:BOOL=OFF \
+           -DCMAKE_SHARED_LINKER_FLAGS="-L$OPENLIBM_DIR -lopenlibm" \
+           -DBUILD_ARKODE:BOOL=OFF \
+           -DBUILD_CVODE:BOOL=ON \
+           -DBUILD_CVODES:BOOL=OFF \
+           -DBUILD_IDA:BOOL=OFF \
+           -DBUILD_IDAS:BOOL=OFF \
+           -DBUILD_KINSOL:BOOL=OFF \
+           -DENABLE_LAPACK:BOOL=OFF \
+           -DSUNDIALS_PRECISION=double \
+           -DSUNDIALS_INDEX_SIZE=64 \
+           -DEXAMPLES_ENABLE_C:BOOL=OFF \
+           -DEXAMPLES_ENABLE_CXX:BOOL=OFF \
+           -DEXAMPLES_ENABLE_F2003:BOOL=OFF \
+           -DCMAKE_MACOSX_RPATH:BOOL=ON \
+           -DBUILD_FORTRAN_MODULE_INTERFACE:BOOL=ON \
+           ..; then
     printf "\n[cvode] cmake --> FAIL\n"
     exit 1
 fi
